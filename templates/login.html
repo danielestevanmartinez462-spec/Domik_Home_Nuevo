@@ -1,0 +1,397 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOMIK HOME | Iniciar sesión</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}?v=32">
+</head>
+
+<body>
+
+    <!-- ICONOS (sprite SVG, no se ve en pantalla) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="g-neon" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d400ff"/>
+                <stop offset=".5" stop-color="#4f6bff"/>
+                <stop offset="1" stop-color="#00e5ff"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Casa con wifi (logo) -->
+        <symbol id="i-wifihouse" viewBox="0 0 48 48" fill="none" stroke="url(#g-neon)"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 22 24 8l16 14v16a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/>
+            <path d="M18 28.5a8.5 8.5 0 0 1 12 0"/>
+            <path d="M13.5 23.5a15 15 0 0 1 21 0"/>
+            <circle cx="24" cy="33" r="1.6" fill="url(#g-neon)"/>
+        </symbol>
+
+        <!-- Iconos rellenos -->
+        <symbol id="i-user" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4.2"/>
+            <path d="M3.8 21c0-4.5 3.7-8 8.2-8s8.2 3.5 8.2 8z"/>
+        </symbol>
+
+        <symbol id="i-users" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="9" cy="8.5" r="3.6"/>
+            <path d="M2 20c0-4 3.1-6.6 7-6.6s7 2.6 7 6.6z"/>
+            <circle cx="17" cy="9.5" r="2.8" opacity=".85"/>
+            <path d="M17 14c3 0 5.5 2 5.5 5.5H18c0-2-.5-3.8-1-5.5z" opacity=".85"/>
+        </symbol>
+
+        <symbol id="i-home" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/>
+        </symbol>
+
+        <symbol id="i-lock" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/>
+            <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Iconos de línea -->
+        <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </symbol>
+
+        <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3l18 18"/>
+            <path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-2.6 3.4M6.5 7.6C4.5 9 3.1 10.9 2.5 12c1 2 4.5 6 9.5 6 1.3 0 2.5-.3 3.6-.8"/>
+            <path d="M9.9 10a3 3 0 0 0 4.1 4.1"/>
+        </symbol>
+
+        <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>
+        </symbol>
+
+        <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5C3 7 5 5 7.5 5h9C19 5 21 7 21 9.5V15a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/>
+            <circle cx="12" cy="12" r="3.2"/>
+        </symbol>
+
+        <symbol id="i-shield-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/>
+            <rect x="9" y="11" width="6" height="5" rx="1"/>
+            <path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"/>
+        </symbol>
+
+        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 20.5h17"/>
+            <rect x="5.5" y="12" width="3" height="6.5" rx=".7"/>
+            <rect x="10.5" y="7.5" width="3" height="11" rx=".7"/>
+            <rect x="15.5" y="4" width="3" height="14.5" rx=".7"/>
+        </symbol>
+
+        <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/>
+            <path d="m8.5 12 2.5 2.5 4.5-5"/>
+        </symbol>
+
+        <symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/>
+            <path d="m10 8 4 4-4 4M14 12H3"/>
+        </symbol>
+    </svg>
+
+
+    <!-- FONDO PRINCIPAL -->
+    <main class="fondo"
+          style="--imagen-fondo: url('{% static 'img/domik_home.png' %}');">
+
+        <div class="contenedor">
+
+            <!-- =================================
+                 PRESENTACIÓN IZQUIERDA
+            ================================== -->
+            <section class="presentacion">
+
+                <!-- LOGO -->
+                <div class="logo">
+
+                    <svg class="logo-svg" aria-hidden="true"><use href="#i-wifihouse"/></svg>
+
+                    <div class="logo-texto">
+                        <h1>
+                            <span class="l1">DOMIK</span>
+                            <span class="l2">HOME</span>
+                        </h1>
+                    </div>
+
+                </div>
+
+                <p class="logo-lema">Tu hogar inteligente, en tus manos</p>
+
+
+                <!-- INFORMACIÓN -->
+                <div class="contenido">
+
+                    <h2>
+                        Controla, monitorea<br>
+                        y vive más <span>inteligente.</span>
+                    </h2>
+
+                    <p class="descripcion">
+                        Gestiona tu apartamento con tecnología de punta,
+                        desde cualquier lugar.
+                    </p>
+
+
+                    <!-- FUNCIONES DEL SISTEMA -->
+                    <div class="funciones">
+
+                        <div class="funcion">
+                            <svg class="funcion-icono" aria-hidden="true"><use href="#i-bulb"/></svg>
+                            <p>Control<br>de luces</p>
+                        </div>
+
+                        <div class="funcion">
+                            <svg class="funcion-icono" aria-hidden="true"><use href="#i-camera"/></svg>
+                            <p>Acceso a<br>cámaras</p>
+                        </div>
+
+                        <div class="funcion">
+                            <svg class="funcion-icono" aria-hidden="true"><use href="#i-shield-lock"/></svg>
+                            <p>Seguridad<br>en tu hogar</p>
+                        </div>
+
+                        <div class="funcion">
+                            <svg class="funcion-icono" aria-hidden="true"><use href="#i-chart"/></svg>
+                            <p>Consumo<br>en tiempo real</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FRASE INFERIOR -->
+                <div class="frase">
+                    <svg class="frase-icono" aria-hidden="true"><use href="#i-shield-check"/></svg>
+                    <span>Seguridad</span>
+                    <i></i>
+                    <span>Comodidad</span>
+                    <i></i>
+                    <span>Innovación</span>
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 FORMULARIO DE INICIO DE SESIÓN
+            ================================== -->
+            <section class="login">
+
+                <svg class="login-icono" aria-hidden="true"><use href="#i-wifihouse"/></svg>
+
+                <h2>
+                    Bienvenido a
+                    <span>Domik Home</span>
+                </h2>
+
+                <p class="subtitulo">Inicia sesión para continuar</p>
+
+
+                <!-- MENSAJES DE ERROR -->
+                {% if form.errors %}
+                    <div class="mensaje-error">
+                        Usuario o contraseña incorrectos.
+                        Verifica tus datos.
+                    </div>
+                {% endif %}
+
+
+                <!-- FORMULARIO -->
+                <form method="post" class="formulario">
+
+                    {% csrf_token %}
+
+
+                    <!-- SELECCIÓN DE ROL -->
+                    <div class="roles">
+
+                        <button type="button" class="rol activo">
+                            <svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>
+                            Administrador
+                        </button>
+
+                        <button type="button" class="rol">
+                            <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>
+                            Cliente
+                        </button>
+
+                    </div>
+
+
+                    <!-- USUARIO -->
+                    <div class="campo">
+
+                        <label for="id_username" class="sr-only">
+                            Usuario o correo electrónico
+                        </label>
+
+                        <div class="campo-contenedor">
+
+                            <svg class="campo-icono" aria-hidden="true"><use href="#i-user"/></svg>
+
+                            <input
+                                type="text"
+                                name="username"
+                                id="id_username"
+                                placeholder="Usuario o Correo Electrónico"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTRASEÑA -->
+                    <div class="campo">
+
+                        <label for="id_password" class="sr-only">
+                            Contraseña
+                        </label>
+
+                        <div class="campo-contenedor">
+
+                            <svg class="campo-icono" aria-hidden="true"><use href="#i-lock"/></svg>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="id_password"
+                                placeholder="Contraseña"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="mostrar-password"
+                                id="mostrarPassword"
+                                aria-label="Mostrar u ocultar contraseña">
+                                <svg class="ic ojo oculto" aria-hidden="true"><use href="#i-eye"/></svg>
+                                <svg class="ic ojo-tachado" aria-hidden="true"><use href="#i-eye-off"/></svg>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPCIONES -->
+                    <div class="opciones">
+
+                        <label class="recordar">
+                            <input type="checkbox" name="recordarme">
+                            <span>Recordarme</span>
+                        </label>
+
+                        <a href="#" class="recuperar">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+
+                    </div>
+
+
+                    <!-- BOTÓN INGRESAR -->
+                    <button type="submit" class="boton-ingresar">
+                        <svg class="ic" aria-hidden="true"><use href="#i-login"/></svg>
+                        Iniciar Sesión
+                    </button>
+
+                </form>
+
+
+                <!-- SEPARADOR -->
+                <div class="separador">
+                    <span></span>
+                    <b>o</b>
+                    <span></span>
+                </div>
+
+
+                <!-- REGISTRO -->
+                <p class="registro">
+                    ¿No tienes una cuenta?
+                    <a href="#">Regístrate aquí</a>
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+    <script>
+
+        // Mostrar y ocultar contraseña (cambia el ícono del ojo)
+
+        const botonPassword = document.getElementById("mostrarPassword");
+        const password = document.getElementById("id_password");
+        const ojo = botonPassword.querySelector(".ojo");
+        const ojoTachado = botonPassword.querySelector(".ojo-tachado");
+
+        botonPassword.addEventListener("click", function () {
+
+            const oculta = password.type === "password";
+
+            password.type = oculta ? "text" : "password";
+            ojo.classList.toggle("oculto", !oculta);
+            ojoTachado.classList.toggle("oculto", oculta);
+
+        });
+
+
+        // Seleccionar rol visualmente
+
+        const roles = document.querySelectorAll(".rol");
+
+        roles.forEach(function (boton) {
+
+            boton.addEventListener("click", function () {
+
+                roles.forEach(function (rol) {
+                    rol.classList.remove("activo");
+                });
+
+                this.classList.add("activo");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

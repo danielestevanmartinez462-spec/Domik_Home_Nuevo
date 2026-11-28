@@ -1,0 +1,23 @@
+{
+    "timestamp": 1795634437.3009827,
+    "devices": [
+        {
+            "id": "ebd57618e631f79904mt9b",
+            "ip": "192.168.1.47",
+            "uuid": "cd1e1fc6ca375f8d",
+            "active": 2,
+            "encrypt": true,
+            "productKey": "key8u54q9dtru5jw",
+            "token": true,
+            "wf_cfg": true,
+            "clientLink": 3,
+            "name": "BOMBILLO SMART LED WIFI 9W RBG",
+            "key": "R8-pi{t*0^nQ9[#L",
+            "mac": "d8:c8:0c:6e:4c:99",
+            "ability": 0,
+            "dev_type": "default",
+            "origin": "broadcast",
+            "ver": "3.5"
+        }
+    ]
+}

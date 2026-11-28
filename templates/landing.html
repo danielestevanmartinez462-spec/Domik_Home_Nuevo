@@ -1,0 +1,127 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOMIK HOME | Tu hogar inteligente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=17">
+</head>
+
+<body class="landing-body">
+
+<main class="landing">
+
+    <header class="landing-top">
+        <a href="/" class="landing-logo">
+            <span class="logo-icon">⌂</span>
+            DOMIK <strong>HOME</strong>
+        </a>
+
+        <a href="{% url 'login' %}" class="landing-login">
+            ↪ Ingresar
+        </a>
+    </header>
+
+    <section class="landing-hero">
+
+        <div class="landing-content">
+            <div class="landing-badge">
+                <span class="status-dot"></span>
+                SISTEMA ACTIVO
+            </div>
+
+            <h1>
+                Tu hogar,<br>
+                <span>en tus manos</span>
+            </h1>
+
+            <p>
+                Monitorea la temperatura, la humedad y la calidad
+                del aire de tu apartamento en tiempo real,
+                desde cualquier lugar.
+            </p>
+
+            <div class="landing-actions">
+                <a href="{% url 'login' %}" class="btn-primary">
+                    Entrar a mi hogar →
+                </a>
+
+                <a href="#funciones" class="btn-secondary">
+                    Ver funciones
+                </a>
+            </div>
+        </div>
+
+        <div class="smart-panel">
+            <div class="smart-panel-header">
+                <span class="smart-house">⌂</span>
+                <h3>Apartamento<br>Inteligente</h3>
+            </div>
+
+            <div class="smart-item">
+                <span>💡</span>
+                <p>Luces: <strong>Activas</strong></p>
+            </div>
+
+            <div class="smart-item">
+                <span>📹</span>
+                <p>Cámaras: <strong>En línea</strong></p>
+            </div>
+
+            <div class="smart-item">
+                <span>🛡️</span>
+                <p>Seguridad: <strong>OK</strong></p>
+            </div>
+
+            <div class="smart-item">
+                <span>🌡️</span>
+                <p>Temperatura: <strong>22°C</strong></p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="landing-features" id="funciones">
+
+        <article class="feature-card">
+            <div class="feature-icon temperature">🌡️</div>
+            <h3>Temperatura</h3>
+            <p>Conoce el clima de cada habitación.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon humidity">💧</div>
+            <h3>Humedad</h3>
+            <p>Controla la humedad de tus espacios.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon air">🍃</div>
+            <h3>Calidad del aire</h3>
+            <p>Monitorea el ambiente de tu hogar.</p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon alert">🔔</div>
+            <h3>Alertas</h3>
+            <p>Recibe avisos sobre tus sensores.</p>
+        </article>
+
+    </section>
+
+    <footer class="landing-footer">
+        <strong>DOMIK HOME</strong>
+        <p>© 2026 DOMIK HOME · Tecnología para tu hogar.</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

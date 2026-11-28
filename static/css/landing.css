@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.landing-body {
+    font-family: 'Inter', sans-serif;
+    background: #080817;
+    color: white;
+}
+
+.landing {
+    min-height: 100vh;
+    padding: 25px 7%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* FONDO
+   Las imágenes están en static/img, por eso la ruta sube un nivel (../img).
+   para que funcione sin importar la codificación del archivo.
+   Si renombras la imagen a hogar_neon.png, cambia solo el url(...) */
+
+.landing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(90deg, rgba(3,4,22,.92), rgba(3,4,22,.35)),
+        linear-gradient(0deg, rgba(3,4,22,.75), transparent),
+        url("../img/Hogar%20inteligente%20en%20luces%20ne%C3%B3n.png") center/cover no-repeat;
+    animation: movimiento 20s ease-in-out infinite alternate;
+}
+
+.landing::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(4,5,25,.15);
+    pointer-events: none;
+}
+
+@keyframes movimiento {
+    from { background-position: center center; }
+    to { background-position: center 55%; }
+}
+
+/* ENCABEZADO */
+
+.landing-top {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.landing-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.landing-logo strong {
+    color: #00dfff;
+}
+
+.logo-icon {
+    color: #00dfff;
+    font-size: 38px;
+}
+
+.landing-login,
+.btn-primary,
+.btn-secondary {
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.landing-login {
+    padding: 13px 25px;
+    border: 1px solid #00dfff;
+    background: rgba(5,10,30,.8);
+}
+
+.landing-login:hover,
+.btn-secondary:hover {
+    background: #00bfe8;
+    color: #05051a;
+}
+
+/* PRESENTACIÓN */
+
+.landing-hero {
+    max-width: 1400px;
+    min-height: 520px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.landing-content {
+    max-width: 650px;
+}
+
+.landing-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #00efb0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #00efb0;
+}
+
+.landing-content h1 {
+    margin-bottom: 25px;
+    color: white;
+    font-size: clamp(45px, 6vw, 78px);
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.landing-content h1 span {
+    background: linear-gradient(90deg, #a000ff, #00dfff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.landing-content > p {
+    max-width: 600px;
+    margin-bottom: 30px;
+    color: #eeeefe;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 18px 27px;
+}
+
+.btn-primary {
+    background: linear-gradient(100deg, #9400ff, #00bfe8);
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 22px #00bfe8;
+}
+
+.btn-secondary {
+    background: rgba(5,5,25,.8);
+    border: 1px solid #a000ff;
+}
+
+/* PANEL INTELIGENTE */
+
+.smart-panel {
+    width: 100%;
+    max-width: 340px;
+    justify-self: end;
+    padding: 25px;
+    border: 1px solid #00dfff;
+    border-radius: 20px;
+    background: rgba(5,12,40,.88);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(0,200,255,.2);
+    animation: flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    50% { transform: translateY(-10px); }
+}
+
+.smart-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #315d75;
+}
+
+.smart-house {
+    color: #00dfff;
+    font-size: 45px;
+}
+
+.smart-panel-header h3 {
+    color: white;
+}
+
+.smart-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.smart-item > span {
+    font-size: 22px;
+}
+
+.smart-item p {
+    color: white;
+    font-size: 14px;
+}
+
+.smart-item strong {
+    color: #00eaff;
+}
+
+/* TARJETAS */
+
+.landing-features {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 22px;
+    min-height: 185px;
+    border: 1px solid #7030c8;
+    border-radius: 20px;
+    background: rgba(13,19,55,.92);
+    backdrop-filter: blur(12px);
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: #00dfff;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    font-size: 27px;
+    background: rgba(120,60,200,.2);
+}
+
+.feature-card h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #d9e1f5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* PIE DE PÁGINA */
+
+.landing-footer {
+    max-width: 1400px;
+    margin: 35px auto 0;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(0,210,255,.2);
+}
+
+.landing-footer strong {
+    color: #00dfff;
+}
+
+.landing-footer p {
+    margin-top: 8px;
+    color: #c5c9dc;
+    font-size: 12px;
+}
+
+/* TABLET Y CELULAR */
+
+@media (max-width: 900px) {
+    .landing-hero {
+        grid-template-columns: 1fr;
+        padding: 65px 0 35px;
+    }
+
+    .smart-panel {
+        justify-self: start;
+    }
+
+    .landing-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .landing {
+        padding: 20px 5%;
+    }
+
+    .landing-logo {
+        font-size: 18px;
+    }
+
+    .landing-login {
+        padding: 11px 15px;
+    }
+
+    .landing-content h1 {
+        font-size: 45px;
+    }
+
+    .landing-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        text-align: center;
+    }
+
+    .smart-panel {
+        max-width: 100%;
+    }
+
+    .landing-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
